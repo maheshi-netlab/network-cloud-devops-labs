@@ -19,7 +19,7 @@ The labs use networking and security scenarios to develop skills progressively�
 
 ## Learning roadmap
 
-Lab status reflects work completed and verified through **Lab 09**. Future topics are planned learning milestones.
+Lab status reflects work completed and verified through **Lab 10**. Future topics are planned learning milestones.
 
 | Lab | Focus | Status |
 |---|---|---|
@@ -32,8 +32,8 @@ Lab status reflects work completed and verified through **Lab 09**. Future topic
 | 07 | REST API fundamentals, HTTP methods, headers, status codes, and authentication concepts | Completed |
 | 08 | Python REST API security automation, firewall policy analysis, reporting, logging, unit testing, and CI integration | Completed |
 | 09 | Terraform fundamentals, AWS networking, reusable modules, and state migration | Completed |
-| 10 | Advanced Terraform: remote state, S3 backend, state locking, and workspaces | Next |
-| 11 | AWS, Azure, and Google Cloud (GCP) networking | Planned |
+| 10 | Advanced Terraform: remote state, S3 backend, state locking, workspaces, and state recovery | Completed |
+| 11 | Advanced AWS networking with reusable Terraform modules and environment separation | Next |
 | 12 | Advanced CI/CD and infrastructure automation | Planned |
 | 13 | Docker and Kubernetes | Planned |
 | 14 | Ansible automation | Planned |
@@ -160,6 +160,25 @@ Lab status reflects work completed and verified through **Lab 09**. Future topic
 
 **Repository source:** [Lab 09 — Terraform fundamentals](https://github.com/maheshi-netlab/network-cloud-devops-labs/tree/main/labs/09-terraform-fundamentals)
 
+### Lab 10 — Advanced Terraform: remote state and workspaces
+
+**Topics**
+- Remote Terraform state using an Amazon S3 backend.
+- S3 bucket versioning, server-side encryption, and public-access blocking.
+- Native S3 state locking with `use_lockfile = true`.
+- Migration from local state to remote state.
+- Terraform workspaces for separate state instances.
+- State backup, historical version retrieval, and recovery concepts.
+- Git hygiene for Terraform state, lockfiles, and local backup artifacts.
+
+**Practical work:** Created a dedicated S3 state bucket in AWS `us-east-1`, enabled versioning and AES256 encryption, blocked public access, and migrated the existing local Terraform state to S3. Configured native S3 lockfile support and created `dev` and `qa` workspaces with separate generated environment identifiers.
+
+**Validation:** Verified workspace-specific resources and outputs, inspected the S3 objects for the default, dev, and qa states, downloaded workspace state backups, and retrieved an earlier version of the QA state without overwriting the live state. Native S3 locking was configured, although a concurrent lock-conflict scenario was not conclusively demonstrated.
+
+**Security notes:** Terraform state and local state backups are excluded from Git. The S3 backend bucket is specific to the temporary lab environment and should not be reused in another sandbox. The lab source uses a partial backend configuration so learners can supply their own bucket during backend initialization.
+
+**Repository source:** [Lab 10 — Advanced Terraform](https://github.com/maheshi-netlab/network-cloud-devops-labs/tree/main/labs/10-terraform-advanced)
+
 ## Repository layout
 
 The repository includes the following lab and automation assets (not every file is shown):
@@ -178,7 +197,7 @@ network-cloud-devops-labs/
 │   ├── 05-json-fundamentals/
 │   ├── 06-python-fundamentals/
 │   ├── 08-python-rest-api-automation/
-│   └── 09-terraform-fundamentals/
+│   ├── 09-terraform-fundamentals/
 │       ├── modules/
 │       │   └── network/
 │       │       ├── main.tf
@@ -196,6 +215,10 @@ network-cloud-devops-labs/
 │       ├── providers.tf
 │       ├── security-groups.tf
 │       └── variables.tf
+│   └── 10-terraform-advanced/
+│       ├── backend.tf
+│       ├── main.tf
+│       └── README.md
 └── README.md
 ```
 
@@ -241,19 +264,19 @@ Each exercise follows a repeatable learning cycle:
 
 The learning pace is intentionally incremental: one concept and exercise at a time, with validation before moving forward.
 
-## Next milestone — Lab 10: Advanced Terraform
+## Next milestone — Lab 11: Advanced AWS networking with Terraform modules
 
-Lab 10 builds on the AWS infrastructure and reusable module developed in Lab 09. The focus is managing Terraform state safely and using Terraform in a more collaborative, production-oriented workflow. Later cloud networking labs will extend the hands-on work across AWS, Microsoft Azure, and Google Cloud Platform (GCP).
+Lab 11 builds on the VPC and reusable network module work from Lab 09, and the remote-state practices from Lab 10. The goal is to strengthen production-style AWS network design and module reuse, while keeping the infrastructure configurable for separate environments.
 
 Planned topics include:
 
-- Terraform state internals and state commands.
-- Remote state using an Amazon S3 backend.
-- State locking and safe concurrent operations.
-- Backend initialization and migration.
-- Terraform workspaces and environment separation.
-- Reusing and versioning Terraform modules.
-- State backup, recovery, and operational best practices.
+- Design a reusable AWS VPC module with configurable CIDR ranges.
+- Create public and private subnets across multiple Availability Zones.
+- Configure an Internet Gateway, route tables, and route associations.
+- Define least-privilege Security Group rules.
+- Add optional NAT Gateway support and understand its cost implications.
+- Deploy separate dev and QA environments using module inputs.
+- Validate plans, test connectivity where appropriate, and safely destroy lab resources.
 
 ## Capstone direction
 
@@ -275,6 +298,8 @@ The planned capstone will bring together Python, JSON, REST APIs, Bash, cloud ne
 [Lab 08 — Python REST API Automation](https://github.com/maheshi-netlab/network-cloud-devops-labs/tree/main/labs/08-python-rest-api-automation)
 
 [Lab 09 — Terraform Fundamentals](https://github.com/maheshi-netlab/network-cloud-devops-labs/tree/main/labs/09-terraform-fundamentals)
+
+[Lab 10 — Advanced Terraform](https://github.com/maheshi-netlab/network-cloud-devops-labs/tree/main/labs/10-terraform-advanced)
 
 ---
 
