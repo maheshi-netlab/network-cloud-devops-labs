@@ -33,3 +33,9 @@ override.tf.json
 *.key
 .env
 .env.*
+
+# Terraform state locking
+*.tflock
+
+# Lab state backup directory
+state-backups/
