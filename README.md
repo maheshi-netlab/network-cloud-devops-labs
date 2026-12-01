@@ -14,7 +14,7 @@ The labs use networking and security scenarios to develop skills progressivelyâ€
 - Test automation code with Python unit tests.
 - Build repeatable infrastructure with Terraform.
 - Use Git, GitHub, and GitHub Actions for source control and CI/CD.
-- Develop practical AWS and Azure networking and security skills.
+- Develop practical AWS, Microsoft Azure, and Google Cloud (GCP) networking and security skills.
 - Apply testing, troubleshooting, and DevSecOps practices.
 
 ## Learning roadmap
@@ -33,7 +33,7 @@ Lab status reflects work completed and verified through **Lab 09**. Future topic
 | 08 | Python REST API security automation, firewall policy analysis, reporting, logging, unit testing, and CI integration | Completed |
 | 09 | Terraform fundamentals, AWS networking, reusable modules, and state migration | Completed |
 | 10 | Advanced Terraform: remote state, S3 backend, state locking, and workspaces | Next |
-| 11 | AWS and Azure cloud networking | Planned |
+| 11 | AWS, Azure, and Google Cloud (GCP) networking | Planned |
 | 12 | Advanced CI/CD and infrastructure automation | Planned |
 | 13 | Docker and Kubernetes | Planned |
 | 14 | Ansible automation | Planned |
@@ -215,7 +215,7 @@ Terraform working directories, state files, local `.tfvars` files, and saved pla
 | Testing and quality | ShellCheck, bash syntax checks, Python unittest |
 | Reporting and observability | Python logging, text reports |
 | Infrastructure as Code | Terraform, HCL, modules, state |
-| Cloud | AWS, Microsoft Azure |
+| Cloud | AWS, Microsoft Azure, Google Cloud Platform (GCP) |
 | Containers and orchestration | Docker, Kubernetes |
 | Configuration management | Ansible |
 | Security | Network security, cloud security, DevSecOps |
@@ -236,13 +236,14 @@ Each exercise follows a repeatable learning cycle:
 - Windows with Visual Studio Code.
 - Linux using KodeKloud sandbox environments.
 - AWS CloudShell for AWS and Terraform exercises.
+- Google Cloud Platform (GCP) and Microsoft Azure environments for multi-cloud networking labs when available.
 - GitHub repository and GitHub Actions.
 
 The learning pace is intentionally incremental: one concept and exercise at a time, with validation before moving forward.
 
 ## Next milestone â€” Lab 10: Advanced Terraform
 
-Lab 10 builds on the AWS infrastructure and reusable module developed in Lab 09. The focus is managing Terraform state safely and using Terraform in a more collaborative, production-oriented workflow.
+Lab 10 builds on the AWS infrastructure and reusable module developed in Lab 09. The focus is managing Terraform state safely and using Terraform in a more collaborative, production-oriented workflow. Later cloud networking labs will extend the hands-on work across AWS, Microsoft Azure, and Google Cloud Platform (GCP).
 
 Planned topics include:
 
