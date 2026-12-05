@@ -50,10 +50,6 @@ resource "aws_subnet" "private" {
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.this.id
 
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.this.id
-  }
 
   tags = merge(var.tags, {
     Name        = "${var.name}-public-rt"
@@ -94,7 +90,7 @@ resource "aws_security_group" "this" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = [var.ssh_allowed_cidr]
+    cidr_blocks = var.ssh_allowed_cidrs
   }
 
   egress {
@@ -109,4 +105,10 @@ resource "aws_security_group" "this" {
     Name        = "${var.name}-sg"
     Environment = var.environment
   })
+}
+
+resource "aws_route" "public_default" {
+  route_table_id         = aws_route_table.public.id
+  destination_cidr_block = "0.0.0.0/0"
+  gateway_id             = aws_internet_gateway.this.id
 }

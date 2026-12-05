@@ -23,9 +23,9 @@ variable "availability_zones" {
   type        = list(string)
 }
 
-variable "ssh_allowed_cidr" {
-  description = "Source CIDR allowed to access SSH"
-  type        = string
+variable "ssh_allowed_cidrs" {
+  description = "List of source CIDRs allowed to access SSH"
+  type        = list(string)
 }
 
 variable "environment" {

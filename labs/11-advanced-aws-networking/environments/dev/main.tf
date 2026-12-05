@@ -26,7 +26,7 @@ module "vpc" {
   public_subnet_cidrs  = ["10.10.1.0/24", "10.10.2.0/24"]
   private_subnet_cidrs = ["10.10.11.0/24", "10.10.12.0/24"]
   availability_zones   = slice(data.aws_availability_zones.available.names, 0, 2)
-  ssh_allowed_cidr     = var.ssh_allowed_cidr
+  ssh_allowed_cidrs    = [var.ssh_allowed_cidr, var.peer_ssh_allowed_cidr]
 
   tags = {
     Project   = "Lab-11"
