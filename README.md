@@ -19,7 +19,7 @@ The labs use networking and security scenarios to develop skills progressively�
 
 ## Learning roadmap
 
-Lab status reflects work completed and verified through **Lab 10**. Future topics are planned learning milestones.
+Lab status reflects work completed and verified through **Lab 11**. Future topics are planned learning milestones.
 
 | Lab | Focus | Status |
 |---|---|---|
@@ -33,12 +33,13 @@ Lab status reflects work completed and verified through **Lab 10**. Future topic
 | 08 | Python REST API security automation, firewall policy analysis, reporting, logging, unit testing, and CI integration | Completed |
 | 09 | Terraform fundamentals, AWS networking, reusable modules, and state migration | Completed |
 | 10 | Advanced Terraform: remote state, S3 backend, state locking, workspaces, and state recovery | Completed |
-| 11 | Advanced AWS networking with reusable Terraform modules and environment separation | Next |
-| 12 | Advanced CI/CD and infrastructure automation | Planned |
-| 13 | Docker and Kubernetes | Planned |
-| 14 | Ansible automation | Planned |
-| 15 | DevSecOps, monitoring, and security validation | Planned |
-| 16 | Network and cloud security automation capstone | Planned |
+| 11 | Advanced AWS networking: reusable VPC modules, Dev/QA environments, VPC peering, and route management | Completed |
+| 12 | AWS Transit Gateway with Terraform: hub-and-spoke networking and centralized routing | Next |
+| 13 | Advanced CI/CD and infrastructure automation | Planned |
+| 14 | Docker and Kubernetes | Planned |
+| 15 | Ansible automation | Planned |
+| 16 | DevSecOps, monitoring, and security validation | Planned |
+| 17 | Network and cloud security automation capstone | Planned |
 
 ## Lab progress
 
@@ -179,6 +180,33 @@ Lab status reflects work completed and verified through **Lab 10**. Future topic
 
 **Repository source:** [Lab 10 — Advanced Terraform](https://github.com/maheshi-netlab/network-cloud-devops-labs/tree/main/labs/10-terraform-advanced)
 
+### Lab 11 — Advanced AWS networking with Terraform modules and VPC peering
+
+**Topics**
+- Reusable Terraform VPC module consumed by separate Dev and QA environments.
+- Public/private subnet design across two Availability Zones.
+- Internet Gateway routing and separate route-table management.
+- SSH Security Group ingress from management placeholder and peer VPC CIDRs.
+- VPC peering between non-overlapping Dev (`10.10.0.0/16`) and QA (`10.20.0.0/16`) networks.
+- Four cross-VPC routes covering both public and private route tables.
+- Importing existing peering resources into a dedicated Terraform state.
+- Local `terraform_remote_state` references between Dev, QA, and peering environments.
+- Git hygiene, provider lockfiles, plan review, and infrastructure reconciliation.
+
+**Practical work:** Deployed and verified the Dev and QA VPCs in AWS `us-east-1`, then created active VPC peering connection `pcx-09193c8ddbdfc9083`. Added and verified routes in both directions in all four route tables. Updated the VPC module to manage the public default route as a standalone `aws_route` resource, avoiding conflicts between inline route blocks and separately managed peering routes. Updated the module to accept multiple SSH source CIDRs.
+
+**Terraform validation:** Dev, QA, and peering configurations were initialized and validated. Existing peering connection and four peering routes were imported into the dedicated peering state. The public default routes were also imported into their Dev and QA states after route ownership was refactored. Final Terraform plans for Dev, QA, and peering reported no changes.
+
+**AWS verification:** AWS CLI confirmed the Dev and QA VPCs, subnets, Internet Gateways, route tables, Security Groups, active peering connection, four active peering routes, and expected TCP/22 peer-CIDR ingress rules.
+
+**Sandbox limitations:** EC2 instance launch was blocked by the sandbox IAM policy, so end-to-end SSH connectivity was not tested. S3 bucket creation and state writes were also blocked, so this lab uses local Terraform state rather than a remote S3 backend. Local state backups were kept outside the Git repository; CloudShell storage is ephemeral and should not be treated as durable backup.
+
+**Security note:** `127.0.0.1/32` remains a deliberately restrictive management placeholder and is not a usable remote SSH source. Replace it only with an approved management CIDR where authorized. No EC2 instances or NAT Gateways were launched in this lab.
+
+**Documentation:** [Lab 11 — Advanced AWS Networking](https://github.com/maheshi-netlab/network-cloud-devops-labs/blob/main/labs/11-advanced-aws-networking/README.md)
+
+**Repository milestone:** Lab 11 code and documentation were committed and pushed. The Lab 11 README and repository home page reflect the verified deployment and the remaining sandbox-restricted tests.
+
 ## Repository layout
 
 The repository includes the following lab and automation assets (not every file is shown):
@@ -264,19 +292,21 @@ Each exercise follows a repeatable learning cycle:
 
 The learning pace is intentionally incremental: one concept and exercise at a time, with validation before moving forward.
 
-## Next milestone — Lab 11: Advanced AWS networking with Terraform modules
+## Next milestone — Lab 12: AWS Transit Gateway with Terraform
 
-Lab 11 builds on the VPC and reusable network module work from Lab 09, and the remote-state practices from Lab 10. The goal is to strengthen production-style AWS network design and module reuse, while keeping the infrastructure configurable for separate environments.
+Lab 12 will extend the Dev/QA VPC networking from Lab 11 into a hub-and-spoke design. The objective is to understand centralized connectivity between multiple VPCs and how Transit Gateway route tables control traffic between attachments.
 
 Planned topics include:
 
-- Design a reusable AWS VPC module with configurable CIDR ranges.
-- Create public and private subnets across multiple Availability Zones.
-- Configure an Internet Gateway, route tables, and route associations.
-- Define least-privilege Security Group rules.
-- Add optional NAT Gateway support and understand its cost implications.
-- Deploy separate dev and QA environments using module inputs.
-- Validate plans, test connectivity where appropriate, and safely destroy lab resources.
+- Transit Gateway concepts, attachments, and the hub-and-spoke model.
+- Attach Dev, QA, and a Shared Services VPC to a Transit Gateway.
+- Understand Transit Gateway route-table associations and propagation.
+- Configure routes for controlled inter-VPC communication.
+- Compare VPC peering with Transit Gateway, including scalability and transitivity.
+- Trace packet flow and troubleshoot missing routes, attachment states, and security rules.
+- Build the infrastructure with reusable Terraform resources and validate plans before applying.
+
+The lab will be subject to the permissions and resource availability of the selected AWS sandbox. Do not assume Transit Gateway creation is permitted until IAM access is verified.
 
 ## Capstone direction
 
