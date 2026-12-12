@@ -207,6 +207,14 @@ Lab status reflects work completed and verified through **Lab 11**. Future topic
 
 **Repository milestone:** Lab 11 code and documentation were committed and pushed. The Lab 11 README and repository home page reflect the verified deployment and the remaining sandbox-restricted tests.
 
+
+
+### SAP Fiori WAF Theory & Troubleshooting Knowledge Base
+
+A theory-first operational knowledge base for protecting SAP Fiori / SAP Gateway workloads with Azure WAF, AWS WAF and Google Cloud Armor. Covers WAF decision engines, OData and Fiori traffic patterns, policy tiers, body-size and upload handling, Production vs Non-Production, live 403 troubleshooting, cloud log queries, scoped exceptions and compensating controls.
+
+**Documentation:** [SAP Fiori WAF Knowledge Base](labs/sap-fiori-waf/README.md)
+
 ## Repository layout
 
 The repository includes the following lab and automation assets (not every file is shown):
